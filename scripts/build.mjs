@@ -222,10 +222,52 @@ function guideBody() {
 </table>
 <p>Send the key via <code>x-api-key</code>, <code>APIKey</code>, or <code>Authorization: Bearer</code>. Subscribe at <a href="https://vedastro.org/Pricing.html" target="_blank" rel="noopener">vedastro.org/Pricing.html</a> — the same key works for the MCP server too.</p>
 
-<h2>5. Runnable examples</h2>
-<p>See <a href="https://github.com/VedAstro/vedastro-api-examples" target="_blank" rel="noopener">vedastro-api-examples</a> for verified, runnable curl/Python/JavaScript quickstarts.</p>
+<h2>5. Getting started with the Python library</h2>
+<p>Prefer Python over raw HTTP? The official <a href="https://github.com/VedAstro/VedAstro.Python" target="_blank" rel="noopener">VedAstro.Python</a> library (PyPI package <code>vedastro</code>, MIT licensed) is a thin wrapper around this REST API — no ephemeris files, no C extensions, no local calculation. It just calls the cloud API for you, so everything documented above (envelope, <code>StdTime</code>, <code>Ayanamsa</code>, rate limits) still applies underneath.</p>
+<pre><code>pip install vedastro</code></pre>
+<p>Set your key once, then build a <code>Time</code> from a <code>GeoLocation</code> and call any calculator:</p>
+<pre><code>from vedastro import *
 
-<h2>6. Prefer MCP tool-calling?</h2>
+Calculate.SetAPIKey('your-api-key')  # or 'FreeAPIUser' for the free tier
+
+geo = GeoLocation("Tokyo, Japan", 139.83, 35.65)
+birth_time = Time(hour=23, minute=40, day=31, month=12, year=2010, offset="+08:00", geolocation=geo)
+
+result = Calculate.AllPlanetData(PlanetName.Sun, birth_time)
+Tools.Print(result)</code></pre>
+<p>Compatibility / match report between two people:</p>
+<pre><code>from vedastro import *
+
+Calculate.SetAPIKey('your-api-key')
+
+romeo = Time("23:40 31/12/1996 +08:00", GeoLocation("Tokyo, Japan", 139.83, 35.65))
+juliet = Time("14:30 15/06/1997 -05:00", GeoLocation("New York, USA", -74.006, 40.7128))
+
+match = Calculate.MatchReport(romeo, juliet)
+Tools.Print(match)</code></pre>
+<p>Dasa periods over a date range:</p>
+<pre><code>from vedastro import *
+import json
+
+Calculate.SetAPIKey('your-api-key')
+
+geo = GeoLocation("Tokyo, Japan", 139.83, 35.65)
+birth_time = Time("23:40 31/12/2010 +08:00", geo)
+start = Time("00:00 01/01/2020 +08:00", geo)
+end   = Time("23:59 31/12/2025 +08:00", geo)
+
+dasa = Calculate.DasaAtRange(birth_time, start, end, levels=3, precision_hours=100)
+print(json.dumps(dasa, indent=4))</code></pre>
+<p>Switch Ayanamsa globally:</p>
+<pre><code>Calculate.SetAyanamsa(Ayanamsa.Lahiri)
+Calculate.SetAyanamsa(Ayanamsa.Fagan_Bradley)
+Calculate.SetAyanamsa(Ayanamsa.Krishnamurti)</code></pre>
+<p>More demos (planet data as JSON/CSV, bhava charts, custom Ayanamsa, horoscope predictions, match checking) live in the <a href="https://github.com/VedAstro/VedAstro.Python" target="_blank" rel="noopener">VedAstro.Python repo</a>. Method names in Python mirror the <a href="../methods/index.html">652 Calculate methods</a> documented on this site.</p>
+
+<h2>6. Runnable examples</h2>
+<p>See <a href="https://github.com/VedAstro/vedastro-api-examples" target="_blank" rel="noopener">vedastro-api-examples</a> for verified, runnable curl/Python/JavaScript quickstarts against the raw REST API.</p>
+
+<h2>7. Prefer MCP tool-calling?</h2>
 <p>VedAstro runs a production MCP server with typed tools wrapping the raw REST quirks above: <code>https://mcp.vedastro.org/api/mcp</code>.</p>`;
 }
 
@@ -282,7 +324,7 @@ async function main() {
     path.join(DIST, "guide", "index.html"),
     page({
       title: "Getting Started — VedAstro API Docs",
-      description: "Response envelope, time format, Ayanamsa, and auth conventions for the VedAstro API.",
+      description: "Response envelope, time format, Ayanamsa, and auth conventions for the VedAstro API — plus a real Python quickstart using the official vedastro PyPI library.",
       depth: 1,
       activeNav: "guide",
       body: guideBody(),
