@@ -26,6 +26,7 @@ export function page({ title, description, depth = 0, activeNav = "", body }) {
     <a href="${root}categories/index.html" class="${activeNav === "categories" ? "active" : ""}">Categories</a>
     <a href="${root}methods/index.html" class="${activeNav === "methods" ? "active" : ""}">All Methods</a>
     <a href="https://github.com/VedAstro/vedastro-api-examples" target="_blank" rel="noopener">Examples Repo</a>
+    <a href="https://vedastro.org/Pricing.html" target="_blank" rel="noopener">Pricing</a>
     <a href="https://vedastro.org" target="_blank" rel="noopener">vedastro.org</a>
   </nav>
   <div class="search-box">

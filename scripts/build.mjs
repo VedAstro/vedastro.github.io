@@ -85,13 +85,54 @@ function homeBody(methods, categories) {
   return `
 <section class="hero">
   <h1>VedAstro API Documentation</h1>
-  <p>Comprehensive, auto-generated reference for all <strong>${methods.length}</strong> methods on the <a href="https://api.vedastro.org" target="_blank" rel="noopener">VedAstro Vedic astrology REST API</a> — kept in sync with the live API.</p>
+  <p>VedAstro is a <strong>non-profit, open-source</strong> Vedic astrology platform: a <strong>${methods.length}-method REST API</strong>, an MCP server for AI agents, a free RAG API over classical astrology texts, birth-chart health reports, dasa systems up to 8 levels deep, muhurtha (auspicious timing) search, and a published Python library — all built and priced at cost, for developers at any level.</p>
   <div class="hero-links">
-    <a class="btn primary" href="guide/index.html">Getting Started</a>
+    <a class="btn primary" href="https://vedastro.org/Pricing.html" target="_blank" rel="noopener">Start unlimited — $1/month</a>
+    <a class="btn" href="guide/index.html">Getting Started</a>
     <a class="btn" href="categories/index.html">Browse by Category</a>
-    <a class="btn" href="methods/index.html">All Methods</a>
   </div>
 </section>
+
+<section class="pricing-callout">
+  <div class="pricing-card">
+    <h3>Free, forever</h3>
+    <p class="price">$0</p>
+    <p>5 calls/minute, no signup required. Every one of the ${methods.length} methods on this site is callable right now.</p>
+  </div>
+  <div class="pricing-card highlight">
+    <h3>Unlimited</h3>
+    <p class="price">$1<span>/month</span></p>
+    <p>Unlimited API calls, all endpoints, at cost — no tiers, no metering. Run by a non-profit project.</p>
+    <a class="btn primary" href="https://vedastro.org/Pricing.html" target="_blank" rel="noopener">Subscribe on vedastro.org</a>
+  </div>
+</section>
+
+<section>
+  <h2>What you get</h2>
+  <div class="category-grid">
+    <a class="category-card" href="methods/index.html"><span class="cat-name">${methods.length}-method Calculate API</span><span class="cat-count">this site</span></a>
+    <a class="category-card" href="https://vedastro.org/MCPServerApp.html" target="_blank" rel="noopener"><span class="cat-name">MCP Server</span><span class="cat-count">AI agents</span></a>
+    <a class="category-card" href="https://vedastro.org/ClassicalTextsAPI.html" target="_blank" rel="noopener"><span class="cat-name">Classical Texts RAG API</span><span class="cat-count">6 books</span></a>
+    <a class="category-card" href="https://vedastro.org/MedicalHealthAPIBuilder.html" target="_blank" rel="noopener"><span class="cat-name">Health Report</span><span class="cat-count">B.V. Raman</span></a>
+    <a class="category-card" href="https://vedastro.org/PythonVedicAstrologyLibrary.html" target="_blank" rel="noopener"><span class="cat-name">Python Library</span><span class="cat-count">pip install vedastro</span></a>
+    <a class="category-card" href="categories/${slugify("Dasa & Periods")}.html"><span class="cat-name">Dasa Systems</span><span class="cat-count">up to 8 levels</span></a>
+  </div>
+  <p class="muted" style="margin-top:0.75rem;">Muhurtha (auspicious timing) search is available via the MCP server's <code>find_best_times_for_task</code> tool.</p>
+</section>
+
+<section>
+  <h2>Classical texts available via free RAG API</h2>
+  <p>Query these directly through <a href="https://vedastro.org/ClassicalTextsAPI.html" target="_blank" rel="noopener">ClassicalTextsAPI</a>, no subscription required:</p>
+  <ul>
+    <li>Brihat Jataka — Varahamihira</li>
+    <li>Brihat Parashara Hora Shastra (BPHS)</li>
+    <li>Jaimini Sutras (Upadesa Sutras)</li>
+    <li>Phaladeepika — Mantreswara</li>
+    <li>Uttara-Kālāmṛta — Kalidasa</li>
+    <li>Hindu Predictive Astrology — B.V. Raman</li>
+  </ul>
+</section>
+
 <section>
   <h2>Categories</h2>
   <div class="category-grid">
@@ -107,6 +148,8 @@ function homeBody(methods, categories) {
   <ul>
     <li><a href="https://github.com/VedAstro/vedastro-api-examples" target="_blank" rel="noopener">vedastro-api-examples</a> — runnable curl/Python/JS quickstarts, written for AI coding agents.</li>
     <li><a href="https://mcp.vedastro.org/api/mcp" target="_blank" rel="noopener">VedAstro MCP Server</a> — typed MCP tools for MCP-capable AI clients.</li>
+    <li><a href="https://github.com/VedAstro/VedAstro.Python" target="_blank" rel="noopener">VedAstro.Python</a> — the official Python library, 596+ calculations.</li>
+    <li><a href="https://vedastro.org" target="_blank" rel="noopener">vedastro.org</a> — the main website, non-profit project home.</li>
   </ul>
 </section>`;
 }
@@ -154,6 +197,8 @@ function guideBody() {
 <h1>Getting Started</h1>
 <p>This guide covers the rules that apply across almost every VedAstro API call. Read this before calling any method.</p>
 
+<div class="callout">VedAstro is free forever at <strong>5 calls/minute</strong>, no signup required. For <strong>unlimited calls</strong> across every method on this site, subscribe for <strong>$1/month</strong> at <a href="https://vedastro.org/Pricing.html" target="_blank" rel="noopener">vedastro.org/Pricing.html</a> — VedAstro is a non-profit project and prices its API at cost.</div>
+
 <h2>1. Every response is enveloped — and the Payload shape varies by endpoint</h2>
 <p>All endpoints return:</p>
 <pre><code>{ "Status": "Pass" | "Fail", "Payload": ... }</code></pre>
@@ -172,10 +217,10 @@ function guideBody() {
   <thead><tr><th>Tier</th><th>Access</th><th>Rate limit</th></tr></thead>
   <tbody>
     <tr><td>Free</td><td>No API key needed</td><td>5 requests/minute</td></tr>
-    <tr><td>Premium</td><td><code>sk_live_...</code> API key ($1/mo)</td><td>Unlimited</td></tr>
+    <tr><td>Unlimited</td><td><code>sk_live_...</code> API key ($1/mo)</td><td>Unlimited</td></tr>
   </tbody>
 </table>
-<p>Send the key via <code>x-api-key</code>, <code>APIKey</code>, or <code>Authorization: Bearer</code>. Get a key at <a href="https://vedastro.org/MCPServerApp.html" target="_blank" rel="noopener">vedastro.org/MCPServerApp.html</a>.</p>
+<p>Send the key via <code>x-api-key</code>, <code>APIKey</code>, or <code>Authorization: Bearer</code>. Subscribe at <a href="https://vedastro.org/Pricing.html" target="_blank" rel="noopener">vedastro.org/Pricing.html</a> — the same key works for the MCP server too.</p>
 
 <h2>5. Runnable examples</h2>
 <p>See <a href="https://github.com/VedAstro/vedastro-api-examples" target="_blank" rel="noopener">vedastro-api-examples</a> for verified, runnable curl/Python/JavaScript quickstarts.</p>
@@ -225,7 +270,7 @@ async function main() {
     path.join(DIST, "index.html"),
     page({
       title: "VedAstro API Documentation",
-      description: "Comprehensive reference for all VedAstro Vedic astrology API methods.",
+      description: "Non-profit, open-source Vedic astrology API: 650+ methods, MCP server, classical-text RAG, health reports, dasa & muhurtha systems, Python library. Free at 5 calls/min, or $1/month unlimited.",
       depth: 0,
       body: homeBody(methods, categories),
     })

@@ -88,8 +88,16 @@ main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
 .param-table th, .param-table td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 .param-table th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
 
-.callout { padding: 0.8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+.callout { padding: 0.8rem 1rem; border-radius: 8px; margin: 1rem 0; background: var(--card); border: 1px solid var(--border); }
 .callout.warn { background: #4a2e0022; border: 1px solid #b45309; }
+
+.pricing-callout { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2rem 0; }
+.pricing-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; }
+.pricing-card.highlight { border-color: var(--accent); }
+.pricing-card h3 { margin: 0 0 0.5rem; }
+.pricing-card .price { font-size: 2rem; font-weight: 700; margin: 0.25rem 0; }
+.pricing-card .price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+.pricing-card .btn { display: inline-block; margin-top: 0.75rem; }
 
 .try-it { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin: 1rem 0; }
 .try-it label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
